@@ -14,6 +14,7 @@
       <a href="index.html">Overview</a>
       <a href="#examples">Examples</a>
       <a href="#spin-model">Spin model</a>
+      <a href="#hubbard-model">Hubbard model</a>
       <a href="https://github.com/nkphys/SCS_Lanczos" target="_blank" rel="noopener">GitHub ↗</a>
       <a href="../index.html">Nitin Kaushal</a>
     </nav>
@@ -36,6 +37,7 @@
         <p>On this page</p>
         <a href="#examples">Model examples</a>
         <a href="#spin-model">Spin model</a>
+        <a href="#hubbard-model">Hubbard model (U=16)</a>
         <a href="#spin-definition">Model definition</a>
         <a href="#spin-input">Input file</a>
         <a href="#spin-run">Build and run</a>
@@ -56,18 +58,60 @@
               <p>Ground-state calculation using the <code>Model_Spins</code> implementation.</p>
               <span class="example-link">Open example →</span>
             </a>
-            <article class="example-card">
-              <span class="example-status planned">Planned</span>
+            <a class="example-card current" href="#hubbard-model">
+              <span class="example-status">Detailed example</span>
               <h3>Hubbard model</h3>
-              <p>One-orbital Hubbard ground state with a fixed particle-number sector.</p>
-              <span class="example-link muted">Example to be added</span>
-            </article>
+              <p>One-orbital 1D Hubbard-chain ground state at half filling for <code>U = 16</code>.</p>
+              <span class="example-link">Open example →</span>
+            </a>
             <article class="example-card">
               <span class="example-status planned">Planned</span>
               <h3><i>t</i>–<i>J</i> model</h3>
               <p>Projected-fermion ground state using the <code>Model_1_orb_tJ</code> implementation.</p>
               <span class="example-link muted">Example to be added</span>
             </article>
+          </div>
+        </section>
+
+        <section id="hubbard-model">
+          <p class="section-label">Worked example 02</p>
+          <h2>1D Hubbard-chain ground state (U=16)</h2>
+          <p>This is a complete, reproducible example copied from a tested run. The model is <code>1_orb_Hubbard_chain</code> in <code>LongRange</code> geometry mode, with <code>L=12</code>, <code>Nup=6</code>, and <code>Ndown=6</code>.</p>
+
+          <div class="parameter-table">
+            <div><strong>Model</strong><code>1_orb_Hubbard_chain</code></div>
+            <div><strong>Geometry</strong><code>LongRange</code></div>
+            <div><strong>System size</strong><span><code>L = 12</code></span></div>
+            <div><strong>Sector</strong><span><code>Nup = 6</code>, <code>Ndown = 6</code></span></div>
+            <div><strong>Interaction</strong><span><code>U = 16</code> on all sites</span></div>
+            <div><strong>Hilbert-space size</strong><span><code>853776</code></span></div>
+          </div>
+
+          <h3>Static spin-structure factor (all U values)</h3>
+          <p>The figure below is the all-<code>U</code> (<code>U=0,2,4,6,8,10,16</code>), where <code>S(q)</code> uses <code>SzSz + 0.5(SpSm+SmSp)</code>. 
+             The results were produced with the SCS_Lanczos with last commit id <code>060782140850e9b22ca43bcb0635cbefd3c025e5</code>.
+            </p>
+          <figure class="plot-figure">
+            <img src="plots/Sq_fullSS_allU.png" alt="Static spin structure factor S(q) for 1D Hubbard chain across U=0,2,4,6,8,10,16">
+            <figcaption>Ground-state spin-structure factor across the full U sweep (<code>U=0,2,4,6,8,10,16</code>).</figcaption>
+          </figure>
+
+          <h3>Example files</h3>
+          <div class="file-list">
+            <div><a href="examples/ground_state_1d_hubbard_U16/input_1orbHubbard_LongRange.inp">input_1orbHubbard_LongRange.inp</a><span>Main exact input file.</span></div>
+            <div><a href="examples/ground_state_1d_hubbard_U16/Hopping_L12_chain_PBC.txt">Hopping_L12_chain_PBC.txt</a><span>Nearest-neighbor hopping matrix for PBC chain.</span></div>
+            <div><a href="examples/ground_state_1d_hubbard_U16/Local_U.txt">Local_U.txt</a><span>On-site interaction values (all sites set to 16).</span></div>
+            <div><a href="examples/ground_state_1d_hubbard_U16/ZeroMatrix_L12.txt">ZeroMatrix_L12.txt</a><span>Zero nonlocal interactions/exchanges/pair-hopping matrix.</span></div>
+            <div><a href="examples/ground_state_1d_hubbard_U16/ThreePointOprs_zero.txt">ThreePointOprs_zero.txt</a><span>Three-point observation placeholder.</span></div>
+            <div><a href="examples/ground_state_1d_hubbard_U16/ThreePointIntrs_zero.txt">ThreePointIntrs_zero.txt</a><span>Three-point interaction placeholder.</span></div>
+            <div><a href="examples/ground_state_1d_hubbard_U16/Sq_U16_fullSS.pdf">Sq_U16_fullSS.pdf</a><span>PDF plot for publication-quality output.</span></div>
+            <div><a href="examples/ground_state_1d_hubbard_U16/README.md">README.md</a><span>Detailed notes and reproduction command.</span></div>
+          </div>
+
+          <div class="callout">
+            To Run: <code>./lanczos input_1orbHubbard_LongRange.inp</code>
+            <br>
+            Time for ground state and spin-spin correlations (1core) : 33seconds.
           </div>
         </section>
 

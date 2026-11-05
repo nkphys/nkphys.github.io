@@ -420,6 +420,26 @@ aside a {
   color: #435762;
 }
 
+.plot-figure {
+  margin: 1rem 0 0;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--white);
+}
+
+.plot-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.plot-figure figcaption {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
 .next-input {
   padding: 1.5rem !important;
   border: 1px solid #bdd1da !important;
