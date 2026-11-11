@@ -37,7 +37,7 @@
         <p>On this page</p>
         <a href="#examples">Model examples</a>
         <a href="#spin-model">Spin model</a>
-        <a href="#hubbard-model">Hubbard model (U=16)</a>
+        <a href="#hubbard-model">Hubbard model</a>
         <a href="#spin-definition">Model definition</a>
         <a href="#spin-input">Input file</a>
         <a href="#spin-run">Build and run</a>
@@ -61,7 +61,7 @@
             <a class="example-card current" href="#hubbard-model">
               <span class="example-status">Detailed example</span>
               <h3>Hubbard model</h3>
-              <p>One-orbital 1D Hubbard-chain ground state at half filling for <code>U = 16</code>.</p>
+              <p>One-orbital 1D Hubbard-chain ground state at half filling.</p>
               <span class="example-link">Open example →</span>
             </a>
             <article class="example-card">
@@ -75,7 +75,7 @@
 
         <section id="hubbard-model">
           <p class="section-label">Worked example 02</p>
-          <h2>1D Hubbard-chain ground state (U=16)</h2>
+          <h2>1D Hubbard-chain ground state and T=0 observables</h2>
           <p>This is a complete, reproducible example copied from a tested run. The model is <code>1_orb_Hubbard_chain</code> in <code>LongRange</code> geometry mode, with <code>L=12</code>, <code>Nup=6</code>, and <code>Ndown=6</code>.</p>
 
           <div class="parameter-table">
@@ -87,13 +87,20 @@
             <div><strong>Hilbert-space size</strong><span><code>853776</code></span></div>
           </div>
 
-          <h3>Static spin-structure factor (all U values)</h3>
-          <p>The figure below is the all-<code>U</code> (<code>U=0,2,4,6,8,10,16</code>), where <code>S(q)</code> uses <code>SzSz + 0.5(SpSm+SmSp)</code>. 
+          <h3>Static spin-structure factor: varying U at L=12</h3>
+          <p>At fixed <code>L=12</code>, the figure below compares <code>U=0,2,4,6,8,10,16</code> at half filling (<code>N=12</code>) in the <code>Sz=0</code> sector. The spin-structure factor <code>S(q)</code> uses <code>SzSz + 0.5(SpSm+SmSp)</code>.
              The results were produced with the SCS_Lanczos with last commit id <code>060782140850e9b22ca43bcb0635cbefd3c025e5</code>.
             </p>
           <figure class="plot-figure">
-            <img src="plots/Sq_fullSS_allU.png" alt="Static spin structure factor S(q) for 1D Hubbard chain across U=0,2,4,6,8,10,16">
-            <figcaption>Ground-state spin-structure factor across the full U sweep (<code>U=0,2,4,6,8,10,16</code>).</figcaption>
+            <img src="plots/Sq_fullSS_allU.png" alt="Static spin structure factor S(q) for the half-filled L=12 Hubbard chain at U=0,2,4,6,8,10,16">
+            <figcaption>Fixed <code>L=12</code>, varying <code>U=0,2,4,6,8,10,16</code>. <a href="plots/Sq_fullSS_allU.pdf">View PDF</a>.</figcaption>
+          </figure>
+
+          <h3>Static spin-structure factor: varying L at U=10</h3>
+          <p>At fixed <code>U=10</code>, the figure below compares chain lengths <code>L=8,10,12,14,16</code> at half filling (<code>N=L</code>) in the <code>Sz=0</code> sector.</p>
+          <figure class="plot-figure">
+            <img src="plots/Sq_fullSS_U10_allL.png" alt="Static spin structure factor S(q) for half-filled Hubbard chains at U=10 and L=8,10,12,14,16, with vertically offset curves" loading="lazy">
+            <figcaption>Fixed <code>U=10</code>, varying <code>L=8,10,12,14,16</code>. Curves are vertically offset for clarity; dashed lines mark their baselines. <a href="plots/Sq_fullSS_U10_allL.pdf">View PDF</a>.</figcaption>
           </figure>
 
           <h3>Example files</h3>
@@ -110,8 +117,18 @@
 
           <div class="callout">
             To Run: <code>./lanczos input_1orbHubbard_LongRange.inp</code>
-            <br>
-            Time for ground state and spin-spin correlations (1core) : 33seconds.
+            <table class="timing-table">
+              <caption>Time for ground state and spin-spin correlations</caption>
+              <thead>
+                <tr><th scope="col">L</th><th scope="col">N</th><th scope="col">S<sub>z</sub></th><th scope="col">Hilbert space dimension</th><th scope="col">Time (1 core)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>12</td><td>12</td><td>0</td><td>853776</td><td> ~33 sec</td></tr>
+                <tr><td>14</td><td>14</td><td>0</td><td>11778624</td><td> ~11m 50sec</td></tr>
+                <tr><td>16</td><td>16</td><td>0</td><td>165636900</td><td> ~3hr 15m</td></tr>
+              </tbody>
+            </table>
+            <p><strong>CPU architecture:</strong> The timing above was measured using one CPU core on PARAM Shakti at IIT Kharagpur, which uses Intel Xeon Gold 6148 (Skylake) processors at a base frequency of 2.4 GHz. <a href="https://hpc.iitkgp.ac.in/paramshakti" target="_blank" rel="noopener">Hardware specifications</a>.</p>
           </div>
         </section>
 

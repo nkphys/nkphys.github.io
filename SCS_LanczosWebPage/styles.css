@@ -471,6 +471,24 @@ code {
   font-size: 0.9rem;
 }
 
+.timing-table {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.timing-table caption {
+  margin-bottom: 0.5rem;
+  text-align: left;
+}
+
+.timing-table th,
+.timing-table td {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
 .steps {
   display: grid;
   gap: 0;

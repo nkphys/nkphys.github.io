@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Spin-Fermion Models: Monte Carlo code and a one-orbital square-lattice example.">
+<title>Spin-Fermion Models — Documentation and Examples</title><link rel="stylesheet" href="../SCS_LanczosWebPage/styles.css"></head>
+<body><header class="docs-header"><a class="docs-brand" href="index.html">Spin-Fermion Models <span>Documentation</span></a>
+<nav aria-label="Documentation navigation"><a href="#overview">Overview</a><a href="#start">Getting started</a><a href="#example-1">Example 1</a><a href="../index.html">Nitin Kaushal</a></nav></header>
+<main><section class="docs-hero"><p class="eyebrow">Classical spins and itinerant electrons</p><h1>Spin-Fermion Models</h1>
+<p class="lead">Monte Carlo simulations of lattice models with classical spins and itinerant fermions, using the C++ code Monte_Carlo_TCA_MultiOrb.</p>
+<div class="hero-actions"><a class="primary" href="#example-1">Explore the first example</a><a href="https://github.com/nkphys/Monte_Carlo_TCA_MultiOrb">View source code</a></div></section>
+<div class="docs-layout"><aside><p>On this page</p><a href="#overview">Overview</a><a href="#start">Getting started</a><a href="#example-1">1-orbital square lattice</a><a href="#input">Full input</a><a href="#outputs">Outputs</a></aside>
+<div class="docs-content">
+<section id="overview"><h2>Overview</h2>
+<p>Monte_Carlo_TCA_MultiOrb combines classical-spin Monte Carlo with diagonalization of the fermionic Hamiltonian. Inputs specify lattice and cluster dimensions, orbitals, hopping, Hund coupling, classical exchange, filling, and temperature.</p>
+<p>The entry point <a href="https://github.com/nkphys/Monte_Carlo_TCA_MultiOrb/blob/main/main.cpp">main.cpp</a> selects the Monte Carlo executable <code>sf</code>, a single-diagonalization path <code>NI</code>, or the observables executable <code>observe</code>. The Monte Carlo loop is implemented in <a href="https://github.com/nkphys/Monte_Carlo_TCA_MultiOrb/blob/main/src/MCEngine.h">MCEngine.h</a>.</p></section>
+<section id="start"><h2>Getting started</h2>
+<p>Use a C++11-capable compiler and OpenBLAS with LAPACK support. Review the compiler and library settings in the Makefile for your machine, then build:</p>
+<pre><code>git clone https://github.com/nkphys/Monte_Carlo_TCA_MultiOrb.git
+cd Monte_Carlo_TCA_MultiOrb
+make</code></pre>
+<p>The build creates <code>sf</code>, <code>NI</code>, and <code>observe</code>. Run from the repository root so the input's relative file paths resolve correctly.</p></section>
+<section id="example-1"><p class="section-label">Example 01</p>
+<h2>1-orbital Spin-Fermion model on a Square Lattice</h2>
+<p>This first example uses the original <code>input_1orb_SqrLat.inp</code> from the local working directory. The downloadable copy preserves all supplied values.</p>
+<p><a href="examples/input_1orb_SqrLat.inp" download>Download example input →</a></p>
+<ul>
+<li><strong>Lattice:</strong> 48 × 48 sites, periodic boundaries, one orbital and one classical spin per site.</li>
+<li><strong>Hopping:</strong> nearest-neighbor amplitudes along x and y are 1; both diagonal hopping amplitudes are zero.</li>
+<li><strong>Filling:</strong> one electron per site, with the chemical potential adjusted (<code>Fix_mu=0</code>).</li>
+<li><strong>Hund coupling:</strong> <code>J_Hund0=0</code>, the decoupled spin–fermion limit. Disorder and the listed scalar exchange couplings are also zero.</li>
+<li><strong>Cluster:</strong> 48 × 48, equal to the full lattice, with <code>Perform_ED=0</code>.</li>
+<li><strong>Temperature:</strong> <code>Cooling=2</code> uses <code>Temperature_Values=1 0.001</code>, selecting a single temperature T = 0.001.</li>
+<li><strong>Spin updates:</strong> Metropolis sampling of <code>theta_and_phi</code> with the <code>4qPeak_Checkerboard</code> initial ansatz.</li>
+</ul>
+<h3>Prepare the exchange matrices</h3>
+<p>The input references <code>J_px.txt</code>, <code>J_py.txt</code>, and <code>J_mxpy.txt</code>, which were absent from the supplied directory. For zero matrix exchange, create three 3 × 3 zero matrices in the run directory. Preserve any existing files and check their values first.</p>
+<pre><code>printf '0 0 0\n0 0 0\n0 0 0\n' &gt; J_px.txt
+cp J_px.txt J_py.txt
+cp J_px.txt J_mxpy.txt</code></pre>
+<h3>Run the example</h3>
+<p>Save the downloaded input in the repository root, then run:</p>
+<pre><code>./sf input_1orb_SqrLat.inp &gt; run_square_lattice.log</code></pre>
+<div class="callout"><strong>Starting configuration:</strong> The input sets <code>MaxMCsweeps=2</code>, <code>Last_n_sweeps_for_measurement=100</code>, and <code>Measurement_after_each_m_sweeps=5</code>. The engine reserves 595 sweeps for this measurement schedule. Increase the total beyond 595 to allow thermalization, and establish convergence before interpreting averages. Two sweeps are not a production measurement run. A 48 × 48 full-size cluster also requires substantial diagonalization work.</div>
+<p>For a coupled spin-fermion calculation, set a nonzero <code>J_Hund0</code> in a working copy and choose the exchange parameters appropriate to the model. The original download retains the supplied zero-coupling values.</p>
+</section>
+<section id="input"><h2>Full input</h2><details><summary>View input_1orb_SqrLat.inp</summary><pre><code>PBC=1
+Perform_ED=0
+Xsite=24
+Ysite=24
+Cluster_lx=24
+Cluster_ly=24
+N_Orbs=1
+TwistedBoundaryCond_mx=0
+TwistedBoundaryCond_my=0
+TBC_cellsX=2
+TBC_cellsY=2
+Filling_per_site=1.0
+
+RandomSeed=20
+Fix_mu=0
+fixed_mu_value=-2.8
+
+Boltzman_constant=1.0
+
+RandomDisorderSeed=413
+Disorder_Strength=0.0
+
+J_Hund0=0
+
+OnSiteE0=0.0
+OnSiteE1=0.0
+
+lambda_lattice=0.0
+
+hz_mag=0
+Delta_z=0.0
+
+No_of_classical_spins_per_site=1
+
+K_0X_0Y_row0=0 0.0
+
+K_1X_0Y_row0=0 0
+
+K_0X_1Y_row0=0 0.0
+
+K_m1X_1Y_row0=0 0.0
+
+Nearest_neighbour_Exc_px_Matrix_file_name=J_px.txt
+Nearest_neighbour_Exc_py_Matrix_file_name=J_py.txt
+Nearest_neighbour_Exc_mxpy_Matrix_file_name=J_mxpy.txt
+
+IgnoreFermions=0
+NnBiquadratic_A=0.0
+
+Hopping_0X_0Y_row0=0
+Hopping_1X_0Y_row0=1.00
+Hopping_0X_1Y_row0=1.00
+Hopping_m1X_1Y_row0=0.00
+Hopping_m1X_m1Y_row0=0.00
+
+SavingMicroscopicStates=1
+NoOfMicroscopicStates=2
+
+Cooling=2
+Temperature_min=0.01
+Temperature_max=0.1
+dTemperature=0.01
+
+#this is around chemical potential
+omega_min_dos=-10.0
+omega_max_dos=10.0
+d_omega_dos=0.05
+eta_dos=0.05
+
+Temperature_Values=1 0.001
+
+#36 10.0 8.0 6.0 4.0 3.0 2.0 1.0 0.9 0.8 0.7 0.6 0.5 0.4 0.3 0.2 0.1 0.09 0.08 0.07 0.06 0.05 0.04 0.03 0.02 0.01 0.009 0.008 0.007 0.006 0.005 0.004 0.003 0.002 0.001 0.0005 0.0001
+#5 0.5 0.05 0.01 0.0001
+
+Temperature=0.0001
+
+Metropolis_Algo=1
+MaxMCsweeps=1
+Last_n_sweeps_for_measurement=100
+Measurement_after_each_m_sweeps=5
+
+
+Monte_Carlo_variables=1 theta_and_phi
+# theta_and_phi
+
+UsingInbuiltAnsatz=4qPeak_Checkerboard
+#4qPeak_Checkerboard
+#Vortex_Checkerboard
+#ALM_Checkerboard
+
+Read_Seed_from_file=0
+Seed_file_name=ThetaPhi_Temp0.0001000000MicroStateSeed.txt
+
+
+
+#4 phi theta moment_size local_density
+
+</code></pre></details></section>
+<section id="outputs"><h2>Outputs</h2>
+<p>The workflow writes temperature-labelled progress, spin configurations, local densities, density of states, and classical and quantum correlation files. Examples include <code>output_Temp0.0010000000.txt</code>, <code>ThetaPhi_Temp0.0010000000.txt</code>, and <code>DOS_temp_0.0010000000.txt</code>.</p>
+<p>This example documents the input and workflow; it does not present a converged simulation result.</p></section>
+</div></div></main>
+<footer><p>Spin-Fermion Models · <a href="../index.html#software-development">Back to research software</a></p></footer>
+<script data-goatcounter="https://nkphys.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
